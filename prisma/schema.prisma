@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReactionType {
+  LIKE
+  DISLIKE
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  handle       String   @unique
+  email        String   @unique
+  passwordHash String
+  avatarUrl    String?
+  bannerUrl    String?
+  bio          String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  videos        Video[]
+  comments      Comment[]
+  reactions     VideoReaction[]
+  history       WatchHistory[]
+  subscriptions Subscription[]  @relation("Subscriber")
+  subscribers   Subscription[]  @relation("Channel")
+
+  @@index([handle])
+}
+
+model Video {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  videoUrl     String
+  thumbnailUrl String
+  duration     Int      @default(0)
+  category     String   @default("Technology")
+  tags         String[] @default([])
+  views        Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  channelId String
+  channel   User   @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  comments  Comment[]
+  reactions VideoReaction[]
+  history   WatchHistory[]
+
+  @@index([category])
+  @@index([createdAt])
+  @@index([channelId])
+}
+
+model Subscription {
+  id           String   @id @default(cuid())
+  subscriberId String
+  channelId    String
+  createdAt    DateTime @default(now())
+
+  subscriber User @relation("Subscriber", fields: [subscriberId], references: [id], onDelete: Cascade)
+  channel    User @relation("Channel", fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriberId, channelId])
+  @@index([channelId])
+}
+
+model VideoReaction {
+  id        String       @id @default(cuid())
+  type      ReactionType
+  userId    String
+  videoId   String
+  createdAt DateTime     @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+  @@index([videoId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  videoId   String
+  authorId  String
+  parentId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  video   Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  author  User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent  Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Comment[] @relation("CommentReplies")
+
+  @@index([videoId, createdAt])
+}
+
+model WatchHistory {
+  id              String   @id @default(cuid())
+  userId          String
+  videoId         String
+  progressSeconds Int      @default(0)
+  watchedAt       DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+  @@index([userId, watchedAt])
+}

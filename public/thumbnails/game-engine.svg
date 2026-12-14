@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="g-game-engine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+    <pattern id="grid-game-engine" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="white" stroke-opacity="0.06" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g-game-engine)"/>
+  <rect width="1280" height="720" fill="url(#grid-game-engine)"/>
+  <circle cx="1040" cy="180" r="240" fill="#f87171" fill-opacity="0.16"/>
+  <circle cx="1100" cy="540" r="180" fill="white" fill-opacity="0.06"/>
+  <rect x="76" y="78" rx="14" ry="14" width="240" height="48" fill="#f87171" fill-opacity="0.2" stroke="#f87171" stroke-width="2"/>
+  <text x="196" y="110" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#f87171" letter-spacing="2">GAMING TECH</text>
+  <text x="76" y="310" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="84" font-weight="900" fill="#ffffff" letter-spacing="-1.5">Ray Tracing in C++</text>
+  <text x="76" y="405" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="52" font-weight="700" fill="#e2e8f0">Real-Time Shaders</text>
+  <rect x="76" y="465" rx="10" ry="10" width="380" height="56" fill="#000000" fill-opacity="0.38" stroke="white" stroke-opacity="0.18"/>
+  <text x="102" y="502" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="600" fill="#f8fafc">From Scratch</text>
+  <g transform="translate(1010, 290)">
+    <circle cx="80" cy="80" r="76" fill="#000000" fill-opacity="0.42" stroke="#f87171" stroke-width="4"/>
+    <polygon points="62,48 118,80 62,112" fill="#ffffff"/>
+  </g>
+</svg>
